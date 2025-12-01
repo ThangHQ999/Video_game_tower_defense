@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tower Defense - Group 12.16</title>
+    <link
+      rel="icon"
+      href="https://cdn2.fptshop.com.vn/unsafe/Uploads/images/tin-tuc/140142/Originals/game-thu-thanh-7.jpeg"
+      type="image/png"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* --- CẤU HÌNH CHUNG --- */
+      :root {
+        --primary-color: #00d2ff;
+        --secondary-color: #3a7bd5;
+        --bg-dark: #0f0c29;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --text-color: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        color: var(--text-color);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* --- BACKGROUND PARTICLES (Hiệu ứng nền) --- */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(
+            circle at 20% 30%,
+            rgba(0, 210, 255, 0.1) 0%,
+            transparent 10%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(255, 0, 150, 0.08) 0%,
+            transparent 10%
+          );
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      /* --- HEADER & HERO SECTION --- */
+      header {
+        text-align: center;
+        padding: 60px 20px 40px;
+        animation: fadeInDown 1s ease-out;
+      }
+
+      h1 {
+        font-family: "Orbitron", sans-serif;
+        font-size: 3.5rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        background: linear-gradient(to right, var(--primary-color), #fff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        opacity: 0.8;
+        margin-bottom: 5px;
+      }
+
+      .group-badge {
+        display: inline-block;
+        background: linear-gradient(
+          90deg,
+          var(--secondary-color),
+          var(--primary-color)
+        );
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 0.9rem;
+        margin-top: 10px;
+        box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+      }
+
+      /* --- VIDEO CONTAINER --- */
+      .video-section {
+        width: 100%;
+        max-width: 900px;
+        padding: 20px;
+        margin-bottom: 50px;
+        animation: fadeInUp 1.2s ease-out;
+      }
+
+      .video-wrapper {
+        position: relative;
+        padding-bottom: 56.25%; /* Tỉ lệ 16:9 */
+        height: 0;
+        background: #000;
+        border-radius: 15px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      }
+
+      .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      /* --- INFO & TEAM SECTION --- */
+      .info-container {
+        width: 100%;
+        max-width: 1000px;
+        padding: 0 20px 60px;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        animation: fadeInUp 1.5s ease-out;
+      }
+
+      .course-info {
+        text-align: center;
+        background: var(--card-bg);
+        backdrop-filter: blur(10px);
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .course-info p {
+        margin: 5px 0;
+        font-size: 1.1rem;
+      }
+
+      .course-info strong {
+        color: var(--primary-color);
+      }
+
+      .team-title {
+        text-align: center;
+        font-family: "Orbitron", sans-serif;
+        font-size: 2rem;
+        margin-bottom: 20px;
+        position: relative;
+        display: inline-block;
+        align-self: center;
+      }
+
+      .team-title::after {
+        content: "";
+        display: block;
+        width: 50%;
+        height: 3px;
+        background: var(--primary-color);
+        margin: 10px auto 0;
+        border-radius: 2px;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .member-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .member-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0, 210, 255, 0.2);
+        border-color: var(--primary-color);
+      }
+
+      .avatar {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #ddd, #fff);
+        border-radius: 50%;
+        margin: 0 auto 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: bold;
+        color: #333;
+        font-family: "Orbitron", sans-serif;
+      }
+
+      .member-name {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #fff;
+      }
+
+      .member-id {
+        font-size: 0.95rem;
+        color: #aaa;
+        font-family: monospace;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 2px 8px;
+        border-radius: 4px;
+      }
+
+      .leader-badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+
+        color: #ffd700;
+        background: rgba(255, 215, 0, 0.1);
+        border: 1px solid #ffd700;
+
+        padding: 4px 12px;
+        border-radius: 20px;
+        margin-bottom: 12px;
+
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+      }
+
+      .member-badge {
+        display: inline-block;
+        font-size: 0.75rem; /* Kích thước chữ bằng leader */
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+
+        color: #00d2ff; /* Màu xanh neon chủ đạo */
+        background: rgba(0, 210, 255, 0.1); /* Nền xanh mờ */
+        border: 1px solid #00d2ff; /* Viền xanh mảnh */
+
+        padding: 4px 12px;
+        border-radius: 20px;
+        margin-bottom: 12px;
+
+        box-shadow: 0 0 8px rgba(0, 210, 255, 0.2); /* Phát sáng xanh nhẹ */
+      }
+
+      /* --- FOOTER --- */
+      footer {
+        margin-top: auto;
+        padding: 20px;
+        font-size: 0.9rem;
+        opacity: 0.6;
+        text-align: center;
+      }
+
+      /* --- ANIMATIONS --- */
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 2.2rem;
+        }
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="subtitle">Video chạy thử game</div>
+      <h1>Tower Defense</h1>
+      <div class="group-badge">NHÓM 12.16 - C++ GAME</div>
+    </header>
+
+    <section class="video-section">
+      <div class="video-wrapper">
+        <iframe
+          src="https://drive.google.com/file/d/1iVRXqjSCbZhaAwf4IX_78f_NdcHkRVHz/preview"
+          allow="autoplay"
+          title="Tower Defense Gameplay"
+        >
+        </iframe>
+      </div>
+    </section>
+
+    <section class="info-container">
+      <div class="course-info">
+        <p>Môn học: <strong>Ngôn ngữ lập trình C++</strong></p>
+        <p>Giảng viên hướng dẫn: <strong>Cô Ninh Thị Thu Trang</strong></p>
+      </div>
+
+      <div>
+        <div class="team-title">Thành viên nhóm</div>
+        <div class="team-grid">
+          <div class="member-card">
+            <div class="avatar">M</div>
+            <div class="member-badge">Thành viên</div>
+            <div class="member-name">Nguyễn Tuấn Minh</div>
+            <div class="member-id">B24DCCN397</div>
+          </div>
+
+          <div class="member-card">
+            <div class="avatar">T</div>
+            <div class="leader-badge">Trưởng nhóm</div>
+            <div class="member-name">Hoàng Quang Thắng</div>
+            <div class="member-id">B24DCCN518</div>
+          </div>
+
+          <div class="member-card">
+            <div class="avatar">D</div>
+            <div class="member-badge">Thành viên</div>
+            <div class="member-name">Nguyễn Danh Dương</div>
+            <div class="member-id">B23DCMR080</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>&copy; 2024 Group 12.16 Project. Built with HTML & CSS.</footer>
+  </body>
+</html>
